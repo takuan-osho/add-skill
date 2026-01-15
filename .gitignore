@@ -1,3 +1,7 @@
+# Go
+bin/
+*.exe
+
 # dependencies (bun install)
 node_modules
 
