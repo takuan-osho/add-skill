@@ -1,34 +1,34 @@
-# dependencies (bun install)
-node_modules
+# Binaries
+bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
 
-# output
-out
-dist
-*.tgz
+# Test binary
+*.test
 
-# code coverage
-coverage
-*.lcov
+# Go coverage
+*.out
+coverage.html
 
-# logs
-logs
-_.log
-report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+# Installed skills (test artifacts)
+.claude/
+.codex/
+.opencode/
+.cursor/
 
-# dotenv environment variable files
-.env
-.env.development.local
-.env.test.local
-.env.production.local
-.env.local
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
 
-# caches
-.eslintcache
-.cache
-*.tsbuildinfo
-
-# IntelliJ based IDEs
-.idea
-
-# Finder (MacOS) folder config
+# OS
 .DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local

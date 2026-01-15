@@ -4,10 +4,24 @@ Install agent skills onto your coding agents from any git repository.
 
 Supports [OpenCode](https://opencode.ai), [Claude Code](https://claude.ai/code), [Codex](https://developers.openai.com/codex), and [Cursor](https://cursor.com).
 
+## Installation
+
+```bash
+go install github.com/vercel-labs/add-skill/cmd/add-skill@latest
+```
+
+Or build from source:
+
+```bash
+git clone https://github.com/vercel-labs/add-skill.git
+cd add-skill
+go build -o bin/add-skill ./cmd/add-skill
+```
+
 ## Quick Start
 
 ```bash
-npx add-skill vercel-labs/agent-skills
+add-skill vercel-labs/agent-skills
 ```
 
 ## What are Agent Skills?
@@ -27,19 +41,19 @@ The `<source>` argument accepts multiple formats:
 
 ```bash
 # GitHub shorthand
-npx add-skill vercel-labs/agent-skills
+add-skill vercel-labs/agent-skills
 
 # Full GitHub URL
-npx add-skill https://github.com/vercel-labs/agent-skills
+add-skill https://github.com/vercel-labs/agent-skills
 
 # Direct path to a skill in a repo
-npx add-skill https://github.com/vercel-labs/agent-skills/tree/main/skills/frontend-design
+add-skill https://github.com/vercel-labs/agent-skills/tree/main/skills/frontend-design
 
 # GitLab URL
-npx add-skill https://gitlab.com/org/repo
+add-skill https://gitlab.com/org/repo
 
 # Any git URL
-npx add-skill git@github.com:vercel-labs/agent-skills.git
+add-skill git@github.com:vercel-labs/agent-skills.git
 ```
 
 ### Options
@@ -51,26 +65,26 @@ npx add-skill git@github.com:vercel-labs/agent-skills.git
 | `-s, --skill <skills...>` | Install specific skills by name |
 | `-l, --list` | List available skills without installing |
 | `-y, --yes` | Skip all confirmation prompts |
-| `-V, --version` | Show version number |
+| `--version` | Show version number |
 | `-h, --help` | Show help |
 
 ### Examples
 
 ```bash
 # List skills in a repository
-npx add-skill vercel-labs/agent-skills --list
+add-skill vercel-labs/agent-skills --list
 
 # Install multiple specific skills
-npx add-skill vercel-labs/agent-skills --skill frontend-design --skill skill-creator
+add-skill vercel-labs/agent-skills --skill frontend-design --skill skill-creator
 
 # Install to specific agents
-npx add-skill vercel-labs/agent-skills -a claude-code -a opencode
+add-skill vercel-labs/agent-skills -a claude-code -a opencode
 
 # Non-interactive installation (CI/CD friendly)
-npx add-skill vercel-labs/agent-skills --skill frontend-design -g -a claude-code -y
+add-skill vercel-labs/agent-skills --skill frontend-design -g -a claude-code -y
 
 # Install all skills from a repo
-npx add-skill vercel-labs/agent-skills -y -g
+add-skill vercel-labs/agent-skills -y -g
 ```
 
 ## Installation Paths
@@ -158,6 +172,24 @@ Skills are generally compatible across agents since they follow a shared [Agent 
 | `allowed-tools` | Yes | Yes | Yes | Yes |
 | `context: fork` | No | Yes | No | No |
 | Hooks | No | Yes | No | No |
+
+## Development
+
+### Requirements
+
+- Go 1.22+
+
+### Build
+
+```bash
+go build -o bin/add-skill ./cmd/add-skill
+```
+
+### Test
+
+```bash
+go test ./...
+```
 
 ## Troubleshooting
 
