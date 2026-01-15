@@ -2,6 +2,12 @@
 bin/
 *.exe
 
+# Installed skills (test artifacts)
+.claude/
+.codex/
+.opencode/
+.cursor/
+
 # dependencies (bun install)
 node_modules
 
